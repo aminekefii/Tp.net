@@ -13,4 +13,5 @@ namespace MovieApplication.Models
         public ICollection<Customer> Customers { get; set; }
             = new List<Customer>();
     }
+
 }

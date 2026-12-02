@@ -3,16 +3,19 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovieApplication.Data;
 using MovieApplication.Models;
+using MovieApplication.Services;
 
 namespace MovieApplication.Controllers
 {
     public class MovieController : Controller
     {
         private readonly ApplicationDbContext _db;
+        private readonly MovieService _movieService;
 
-        public MovieController(ApplicationDbContext db)
+        public MovieController(ApplicationDbContext db, MovieService movieService)
         {
             _db = db;
+            _movieService = movieService;
         }
 
         public IActionResult Index()
@@ -102,5 +105,11 @@ namespace MovieApplication.Controllers
         {
             ViewBag.Genres = new SelectList(_db.Genres.OrderBy(g => g.Name).ToList(), "Id", "Name", selected);
         }
+
+
+
+
+
+
     }
 }
